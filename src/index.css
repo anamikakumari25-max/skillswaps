@@ -1,0 +1,292 @@
+/* 
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+} */
+
+
+
+
+@import "tailwindcss";
+
+/* =================================
+   1. GLOBAL BASE STYLES
+================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Inter', sans-serif;
+    background-color: #F5F6FC;
+    color: #10172A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: #6D5DFB;
+    color: white;
+  }
+}
+
+/* =================================
+   2. COLOR VARIABLES
+================================= */
+
+:root {
+  --primary: #6D5DFB;
+  --secondary: #20C5B5;
+  --dark: #10172A;
+  --background: #F5F6FC;
+  --white: #FFFFFF;
+}
+
+/* =================================
+   3. ANIMATIONS
+================================= */
+
+/* Fade Up */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Floating Background */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-25px) translateX(15px);
+  }
+}
+
+/* Gradient Animation */
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glow Animation */
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px #6D5DFB35;
+  }
+
+  50% {
+    box-shadow: 0 0 35px #6D5DFB75;
+  }
+}
+
+/* Scale Animation */
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =================================
+   4. ANIMATION CLASSES
+================================= */
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out both;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientMove 5s ease infinite;
+}
+
+.animate-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out both;
+}
+
+/* =================================
+   5. SKILL CARD EFFECTS
+================================= */
+
+.skill-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px #6D5DFB20;
+  border-color: #6D5DFB50;
+}
+
+/* =================================
+   6. BUTTON EFFECTS
+================================= */
+
+.gradient-btn {
+  background: linear-gradient(
+    120deg,
+    #6D5DFB,
+    #8B5CF6,
+    #20C5B5
+  );
+
+  background-size: 200% 200%;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.gradient-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #6D5DFB55;
+  animation: gradientMove 2s ease infinite;
+}
+
+/* =================================
+   7. INPUT EFFECTS
+================================= */
+
+input:focus {
+  outline: none;
+}
+
+input::placeholder {
+  color: #9CA3AF;
+}
+
+/* =================================
+   8. SCROLLBAR DESIGN
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F6FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    #6D5DFB,
+    #20C5B5
+  );
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6D5DFB;
+}
+
+/* =================================
+   9. RESPONSIVE SUPPORT
+================================= */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .skill-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* =================================
+   10. ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
