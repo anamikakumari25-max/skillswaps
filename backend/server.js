@@ -1,7 +1,8 @@
 
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
 
 const connectDB = require("./config/db");
 
@@ -11,11 +12,8 @@ const requestRoutes = require("./routes/requestRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const googleAuthRoutes = require("./routes/googleAuthRoutes");
 
-dotenv.config();
-
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
@@ -24,17 +22,10 @@ app.get("/", (req, res) => {
   res.send("Campus SkillSwap API is running!");
 });
 
-// API routes
-app.use("/api/auth", authRoutes);
-app.use("/api/skills", skillRoutes);
-app.use("/api/requests", requestRoutes);
-app.use("/api/dashboard", dashboardRoutes);
-app.use("/api/auth/google", googleAuthRoutes);
-
-// Connect MongoDB once and reuse the connection
+// Database connection middleware
 let dbConnection;
 
-app.use(async (req, res, next) => {
+const ensureDB = async (req, res, next) => {
   try {
     if (!dbConnection) {
       dbConnection = connectDB().catch((error) => {
@@ -53,12 +44,21 @@ app.use(async (req, res, next) => {
       message: "Database connection failed",
     });
   }
-});
+};
 
-// Export Express app for Vercel
+// Connect database before API routes
+app.use("/api", ensureDB);
+
+// API routes
+app.use("/api/auth", authRoutes);
+app.use("/api/skills", skillRoutes);
+app.use("/api/requests", requestRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/auth/google", googleAuthRoutes);
+
 module.exports = app;
 
-// Run normally on localhost
+// Local development
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
 
